@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Zap } from "lucide-react";
+import Image from "next/image";
 
 import { Reveal, RevealItem, StaggerContainer } from "@/components/common/Reveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -50,10 +51,19 @@ export function About() {
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
 
               <div className="flex items-center gap-4">
-                <div className="relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-secondary font-heading text-2xl font-bold text-white shadow-glow">
-                  A
+                {/* Headshot in a gradient-ringed frame */}
+                <div className="relative h-16 w-16 shrink-0 rounded-2xl bg-gradient-to-br from-primary to-secondary p-[2px] shadow-glow">
+                  <div className="relative h-full w-full overflow-hidden rounded-[14px]">
+                    <Image
+                      src="/avatar.jpeg"
+                      alt="Portrait of Arul M.S."
+                      fill
+                      sizes="64px"
+                      className="object-cover object-[50%_20%]"
+                    />
+                  </div>
                   <motion.span
-                    className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
+                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
                     animate={{ opacity: [0.4, 1, 0.4] }}
                     transition={{ duration: 3, repeat: Infinity }}
                   />
