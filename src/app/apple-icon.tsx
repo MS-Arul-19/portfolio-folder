@@ -16,7 +16,7 @@ export default function AppleIcon() {
           justifyContent: "center",
           borderRadius: "36px",
           background:
-            "linear-gradient(135deg, #7C3AED 0%, #06B6D4 60%, #10B981 100%)",
+            "linear-gradient(135deg, #2563EB 0%, #3B82F6 60%, #38BDF8 100%)",
           color: "#fff",
           fontSize: "104px",
           fontWeight: 700,

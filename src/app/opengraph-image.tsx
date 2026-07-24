@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 /**
  * Open Graph card generated at build time (no binary asset to maintain).
- * Dark (#030712) brand canvas with light typography.
+ * Black + electric blue (#050816) brand canvas with light typography.
  */
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -21,9 +21,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#030712",
+          backgroundColor: "#050816",
           backgroundImage:
-            "radial-gradient(circle at 20% 0%, rgba(124,58,237,0.25), transparent 50%), radial-gradient(circle at 100% 100%, rgba(6,182,212,0.18), transparent 50%)",
+            "radial-gradient(circle at 20% 0%, rgba(37,99,235,0.28), transparent 50%), radial-gradient(circle at 100% 100%, rgba(56,189,248,0.18), transparent 50%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               width: "72px",
               height: "72px",
               borderRadius: "18px",
-              background: "linear-gradient(135deg, #7C3AED, #06B6D4)",
+              background: "linear-gradient(135deg, #2563EB, #38BDF8)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -78,7 +78,7 @@ export default function OpenGraphImage() {
         <div
           style={{
             fontSize: "36px",
-            color: "#67e8f9",
+            color: "#7DD3FC",
             marginBottom: "40px",
           }}
         >

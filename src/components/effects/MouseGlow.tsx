@@ -54,7 +54,7 @@ export function MouseGlow() {
       className="pointer-events-none fixed left-0 top-0 -z-[5] h-[480px] w-[480px] rounded-full opacity-40 blur-[100px]"
       style={{
         background:
-          "radial-gradient(circle, rgba(124,58,237,0.35) 0%, rgba(6,182,212,0.14) 45%, transparent 70%)",
+          "radial-gradient(circle, rgba(37,99,235,0.35) 0%, rgba(56,189,248,0.14) 45%, transparent 70%)",
       }}
     />
   );

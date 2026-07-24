@@ -17,24 +17,24 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Brand palette — dark theme (#030712 black canvas, light type).
-        background: "#030712",
+        // Brand palette — premium Black + Electric Blue (2026 SaaS aesthetic).
+        background: "#050816",
         surface: "#111827",
-        "surface-2": "#0b1120",
-        border: "rgba(148, 163, 184, 0.12)",
+        "surface-2": "#0B1120",
+        border: "rgba(59, 130, 246, 0.18)",
         foreground: "#F8FAFC",
-        muted: "#94a3b8",
+        muted: "#94A3B8",
         primary: {
-          DEFAULT: "#7C3AED",
+          DEFAULT: "#2563EB",
           foreground: "#F8FAFC",
         },
         secondary: {
-          DEFAULT: "#06B6D4",
-          foreground: "#031316",
+          DEFAULT: "#3B82F6",
+          foreground: "#F8FAFC",
         },
         accent: {
-          DEFAULT: "#10B981",
-          foreground: "#03130d",
+          DEFAULT: "#38BDF8",
+          foreground: "#03131d",
         },
       },
       fontFamily: {
@@ -48,15 +48,15 @@ const config: Config = {
         "2xl": "1.75rem",
       },
       boxShadow: {
-        glow: "0 0 40px -8px rgba(124, 58, 237, 0.45)",
-        "glow-cyan": "0 0 40px -8px rgba(6, 182, 212, 0.4)",
+        glow: "0 0 40px -8px rgba(37, 99, 235, 0.5)",
+        "glow-cyan": "0 0 40px -8px rgba(56, 189, 248, 0.45)",
         card: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 24px 48px -24px rgba(0,0,0,0.65)",
       },
       backgroundImage: {
         "grid-glow":
-          "radial-gradient(circle at 50% 0%, rgba(124,58,237,0.18), transparent 55%)",
+          "radial-gradient(circle at 50% 0%, rgba(37,99,235,0.18), transparent 55%)",
         "aurora":
-          "conic-gradient(from 180deg at 50% 50%, #7C3AED 0deg, #06B6D4 120deg, #10B981 240deg, #7C3AED 360deg)",
+          "conic-gradient(from 180deg at 50% 50%, #2563EB 0deg, #38BDF8 120deg, #60A5FA 240deg, #2563EB 360deg)",
       },
       keyframes: {
         "fade-up": {

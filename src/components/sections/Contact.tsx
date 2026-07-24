@@ -235,7 +235,7 @@ export function Contact() {
                     role="status"
                     aria-live="polite"
                     className={`flex items-center gap-2 text-sm font-medium ${
-                      status === "success" ? "text-accent" : "text-red-400"
+                      status === "success" ? "text-[#22C55E]" : "text-[#EF4444]"
                     }`}
                   >
                     {status === "success" ? (
