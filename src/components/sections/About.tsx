@@ -1,12 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { MapPin, Zap } from "lucide-react";
 import Image from "next/image";
 
 import { Reveal, RevealItem, StaggerContainer } from "@/components/common/Reveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { about, contactInfo } from "@/lib/data";
+import { about } from "@/lib/data";
 
 export function About() {
   return (
@@ -45,71 +43,23 @@ export function About() {
             </StaggerContainer>
           </div>
 
-          {/* Profile / identity card */}
+          {/* Portrait — fills the space the profile card used to occupy */}
           <Reveal direction="left" delay={0.1}>
-            <div className="glass gradient-border relative overflow-hidden rounded-2xl p-8">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
-
-              <div className="flex items-center gap-4">
-                {/* Headshot in a gradient-ringed frame */}
-                <div className="relative h-16 w-16 shrink-0 rounded-2xl bg-gradient-to-br from-primary to-secondary p-[2px] shadow-glow">
-                  <div className="relative h-full w-full overflow-hidden rounded-[14px]">
-                    <Image
-                      src="/avatar.jpeg"
-                      alt="Portrait of Arul M.S."
-                      fill
-                      sizes="64px"
-                      className="object-cover object-[50%_20%]"
-                    />
-                  </div>
-                  <motion.span
-                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/20"
-                    animate={{ opacity: [0.4, 1, 0.4] }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                  />
-                </div>
-                <div>
-                  <p className="font-heading text-lg font-semibold text-foreground">
-                    Arul M.S.
-                  </p>
-                  <p className="text-sm font-medium text-secondary">
-                    AI Engineer & Full-Stack Developer
-                  </p>
-                </div>
-              </div>
-
-              <dl className="mt-8 space-y-4 text-sm">
-                <Row label="Focus" value="AI · Automation · Full-Stack" />
-                <Row label="Experience" value="AI Automation · Data Analytics" />
-                <div className="flex items-center justify-between gap-4 border-t border-white/[0.06] pt-4">
-                  <dt className="flex items-center gap-1.5 text-muted">
-                    <MapPin className="size-3.5" /> Location
-                  </dt>
-                  <dd className="font-medium text-foreground">
-                    {contactInfo.location}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-6 flex items-center gap-2 rounded-xl border border-accent/20 bg-accent/[0.06] px-4 py-3">
-                <Zap className="size-4 shrink-0 text-accent" />
-                <p className="text-sm font-medium text-[#a7f3d0]">
-                  Open to opportunities & collaborations
-                </p>
-              </div>
+            <div className="glass gradient-border relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl lg:max-w-none">
+              <div className="pointer-events-none absolute -right-10 -top-10 z-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
+              <Image
+                src="/avatar.jpeg"
+                alt="Portrait of Arul M.S."
+                width={1123}
+                height={1400}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 24rem, 90vw"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
             </div>
           </Reveal>
         </div>
       </div>
     </section>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-4">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-medium text-foreground">{value}</dd>
-    </div>
   );
 }
