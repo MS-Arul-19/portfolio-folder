@@ -4,8 +4,8 @@
   "description": "AI Engineer, Full-Stack Developer & Automation Specialist.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050816",
-  "theme_color": "#050816",
+  "background_color": "#141518",
+  "theme_color": "#141518",
   "icons": [
     {
       "src": "/favicon.svg",

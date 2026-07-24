@@ -49,7 +49,7 @@ export function LoadingScreen() {
           {/* Monogram mark with a rotating gradient ring */}
           <div className="relative mb-10 h-24 w-24">
             <motion.span
-              className="absolute inset-0 rounded-2xl bg-[conic-gradient(from_0deg,#2563EB,#38BDF8,#60A5FA,#2563EB)]"
+              className="absolute inset-0 rounded-2xl bg-[conic-gradient(from_0deg,#F4F5F7,#6A6F7A,#C9CED8,#F4F5F7)]"
               animate={{ rotate: 360 }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
               style={{ filter: "blur(2px)" }}

@@ -54,7 +54,7 @@ export function Navbar() {
           className="group flex items-center gap-2.5"
           aria-label={`${siteConfig.name} — home`}
         >
-          <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-secondary font-heading text-base font-bold text-white shadow-glow">
+          <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-b from-[#FAFBFC] to-[#8F96A3] font-heading text-base font-bold text-[#15161A] shadow-glow">
             A
             <span className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/20" />
           </span>

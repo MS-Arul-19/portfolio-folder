@@ -60,7 +60,7 @@ export function Services() {
                     {/* Right: brief explanation */}
                     <div className="flex flex-col justify-center p-6 md:p-8">
                       <div className="flex items-center gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#3B82F6]/25 bg-white/[0.04]">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/[0.12] bg-white/[0.04]">
                           <Icon className={cn("size-5", accent.icon)} />
                         </span>
                         <h3 className="font-heading text-lg font-semibold leading-snug text-foreground sm:text-xl">
@@ -86,7 +86,7 @@ export function Services() {
 
                       <a
                         href="#contact"
-                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-[#60A5FA]"
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-white"
                       >
                         Discuss a project
                         <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

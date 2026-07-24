@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --background: #050816;
-    --surface: #111827;
-    --primary: #2563eb;
-    --secondary: #3b82f6;
-    --accent: #38bdf8;
-    --foreground: #f8fafc;
+    --background: #141518;
+    --surface: #1b1d22;
+    --primary: #e8eaee;
+    --secondary: #b6bcc6;
+    --accent: #d5d9e0;
+    --foreground: #f4f5f7;
   }
 
   * {
@@ -27,15 +27,21 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    /* Soft top light + faint engineered grid — no chromatic accents. */
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.16), transparent),
-      radial-gradient(ellipse 60% 50% at 100% 0%, rgba(56, 189, 248, 0.08), transparent);
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(244, 245, 247, 0.07), transparent),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size:
+      auto,
+      64px 64px,
+      64px 64px;
     background-attachment: fixed;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.4);
+    background-color: rgba(244, 245, 247, 0.22);
     color: #fff;
   }
 
@@ -45,15 +51,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #050816;
+    background: #141518;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #2563eb, #38bdf8);
+    background: linear-gradient(180deg, #4a4e58, #71767f);
     border-radius: 999px;
-    border: 2px solid #050816;
+    border: 2px solid #141518;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #3b82f6, #60a5fa);
+    background: linear-gradient(180deg, #5a5f6a, #8b9099);
   }
 
   /* Respect users who prefer reduced motion. */
@@ -70,30 +76,30 @@
 }
 
 @layer components {
-  /* Frosted glass panel — deep glass with a thin electric-blue border. */
+  /* Engineered-glass panel — soft radial surface with a hairline rim. */
   .glass {
-    @apply border border-[#3B82F6]/[0.18] bg-[#111827]/70 backdrop-blur-xl;
+    @apply border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl;
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
-      0 24px 48px -24px rgba(0, 0, 0, 0.7);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 24px 48px -24px rgba(0, 0, 0, 0.75);
   }
 
   .glass-hover {
     @apply transition-all duration-500;
   }
   .glass-hover:hover {
-    @apply border-[#3B82F6]/[0.4] bg-[#111827]/80;
+    @apply border-white/[0.16] bg-white/[0.05];
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-      0 32px 64px -24px rgba(37, 99, 235, 0.45);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+      0 32px 64px -24px rgba(244, 245, 247, 0.12);
   }
 
-  /* Gradient text used for accents and headings (#2563EB → #38BDF8). */
+  /* "Engineered glass at dusk" — top-lit silver gradient text. */
   .text-gradient {
-    @apply bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#38BDF8] bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-[#FAFBFC] via-[#D6DAE1] to-[#8F96A3] bg-clip-text text-transparent;
   }
   .text-gradient-primary {
-    @apply bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#38BDF8] bg-clip-text text-transparent;
+    @apply bg-gradient-to-b from-[#FFFFFF] via-[#E2E5EB] to-[#9AA1AC] bg-clip-text text-transparent;
   }
 
   /* Animated conic gradient border for premium cards. */
@@ -107,7 +113,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(140deg, rgba(37, 99, 235, 0.65), rgba(56, 189, 248, 0.2), rgba(96, 165, 250, 0.55));
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.25));
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
