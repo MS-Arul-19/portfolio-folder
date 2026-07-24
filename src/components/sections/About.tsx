@@ -44,8 +44,8 @@ export function About() {
           </div>
 
           {/* Portrait — fills the space the profile card used to occupy */}
-          <Reveal direction="left" delay={0.1}>
-            <div className="glass gradient-border relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl lg:max-w-none">
+          <Reveal direction="left" delay={0.1} className="self-center">
+            <div className="glass gradient-border relative mx-auto w-full max-w-xs overflow-hidden rounded-2xl sm:max-w-sm">
               <div className="pointer-events-none absolute -right-10 -top-10 z-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
               <Image
                 src="/avatar.jpeg"
