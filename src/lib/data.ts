@@ -17,11 +17,9 @@ import {
   Layers,
   Mail,
   MapPin,
-  Palette,
   Phone,
   Rocket,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Workflow,
   Zap,
@@ -131,56 +129,37 @@ export interface Service {
   deliverables: string[];
   icon: LucideIcon;
   accent: "primary" | "secondary" | "accent";
+  /** Illustration shown beside the service (lives in /public). */
+  image: string;
 }
 
 export const services: Service[] = [
   {
     title: "Full-Stack & Web Development",
     description:
-      "Modern, responsive websites and web apps with React, Next.js and Node.js — fast frontends and robust backends.",
+      "Modern, responsive websites and web applications built end-to-end — fast React/Next.js frontends, robust Node.js and FastAPI backends, and clean REST APIs that scale with your business.",
     deliverables: ["React / Next.js", "REST APIs", "Node.js / FastAPI", "Responsive UI"],
     icon: Code2,
     accent: "primary",
+    image: "/service-fullstack.jpeg",
   },
   {
-    title: "AI Automation",
+    title: "AI Automation & Integration",
     description:
-      "Business workflow automation with n8n, Make, Zapier and AI agents that eliminate repetitive manual work.",
-    deliverables: ["n8n / Make / Zapier", "AI Agents", "Process Automation", "API Integrations"],
+      "Intelligent business automation with n8n, Make, Zapier and AI agents — plus LLM and AI API integration that embeds chatbots, assistants and smart features directly into your products.",
+    deliverables: ["n8n / Make / Zapier", "AI Agents", "LLM Integration", "Process Automation"],
     icon: Workflow,
     accent: "secondary",
+    image: "/service-ai-automation.jpeg",
   },
   {
-    title: "Data Analytics & Visual Dashboards",
+    title: "Data Analytics & Visualization",
     description:
-      "Python-driven analysis and modern visual dashboards that turn raw data into clear, decision-ready insights.",
+      "Python-driven analysis and modern visual dashboards that turn raw data into clear, decision-ready insights — KPI tracking, reporting and visual storytelling for stakeholders.",
     deliverables: ["Python Analysis", "KPI Dashboards", "Data Visualization", "Reporting"],
     icon: BarChart3,
     accent: "accent",
-  },
-  {
-    title: "UI & UX Design",
-    description:
-      "Clean, user-centered interface design in Figma — from wireframes and prototypes to polished design systems.",
-    deliverables: ["Figma", "Wireframes", "Prototypes", "Design Systems"],
-    icon: Palette,
-    accent: "primary",
-  },
-  {
-    title: "AI Integration",
-    description:
-      "Embedding LLMs and AI APIs into your existing products — chatbots, assistants and intelligent features.",
-    deliverables: ["LLM APIs", "Chatbots", "Prompt Engineering", "RAG Pipelines"],
-    icon: Brain,
-    accent: "secondary",
-  },
-  {
-    title: "App Development",
-    description:
-      "Cross-platform, mobile-friendly applications built with modern stacks, clean architecture and smooth UX.",
-    deliverables: ["Cross-Platform Apps", "PWAs", "Clean Architecture", "Deployment"],
-    icon: Smartphone,
-    accent: "accent",
+    image: "/service-data-analytics.jpeg",
   },
 ];
 

@@ -1,28 +1,17 @@
 "use client";
 
 import { ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
 
-import { RevealItem, StaggerContainer } from "@/components/common/Reveal";
+import { Reveal } from "@/components/common/Reveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { services } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const accentMap = {
-  primary: {
-    icon: "text-primary",
-    ring: "group-hover:border-primary/40",
-    glow: "bg-primary/20",
-  },
-  secondary: {
-    icon: "text-secondary",
-    ring: "group-hover:border-secondary/40",
-    glow: "bg-secondary/20",
-  },
-  accent: {
-    icon: "text-accent",
-    ring: "group-hover:border-accent/40",
-    glow: "bg-accent/20",
-  },
+  primary: { icon: "text-primary", glow: "bg-primary/20" },
+  secondary: { icon: "text-secondary", glow: "bg-secondary/20" },
+  accent: { icon: "text-accent", glow: "bg-accent/20" },
 } as const;
 
 export function Services() {
@@ -39,63 +28,76 @@ export function Services() {
           description="From intelligent automation to full-stack products — services that turn ideas into working software."
         />
 
-        <StaggerContainer className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
+        <div className="mt-14 flex flex-col gap-8">
+          {services.map((service, i) => {
             const accent = accentMap[service.accent];
             const Icon = service.icon;
             return (
-              <RevealItem key={service.title}>
-                <article
-                  className={cn(
-                    "glass glass-hover group relative h-full overflow-hidden rounded-2xl border p-5 transition-colors duration-500",
-                    accent.ring,
-                  )}
-                >
+              <Reveal key={service.title} delay={i * 0.08}>
+                <article className="glass glass-hover group relative overflow-hidden rounded-2xl">
                   {/* Corner glow on hover */}
                   <div
                     className={cn(
-                      "pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100",
+                      "pointer-events-none absolute -right-12 -top-12 z-10 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100",
                       accent.glow,
                     )}
                   />
 
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] transition-transform duration-500 group-hover:scale-110">
-                      <Icon className={cn("size-5", accent.icon)} />
-                    </span>
-                    <h3 className="font-heading text-base font-semibold leading-snug text-foreground">
-                      {service.title}
-                    </h3>
-                  </div>
+                  <div className="grid md:grid-cols-[0.85fr_1.15fr]">
+                    {/* Left: illustration */}
+                    <div className="relative min-h-[220px] overflow-hidden md:min-h-[260px]">
+                      <Image
+                        src={service.image}
+                        alt={`${service.title} illustration`}
+                        fill
+                        sizes="(min-width: 768px) 38vw, 100vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      {/* Blend the image edge into the card */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-surface/60 to-transparent md:bg-gradient-to-r" />
+                    </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {service.description}
-                  </p>
+                    {/* Right: brief explanation */}
+                    <div className="flex flex-col justify-center p-6 md:p-8">
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#3B82F6]/25 bg-white/[0.04]">
+                          <Icon className={cn("size-5", accent.icon)} />
+                        </span>
+                        <h3 className="font-heading text-lg font-semibold leading-snug text-foreground sm:text-xl">
+                          {service.title}
+                        </h3>
+                      </div>
 
-                  <ul className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5">
-                    {service.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-1.5 text-xs font-medium text-muted"
+                      <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                        {service.description}
+                      </p>
+
+                      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
+                        {service.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-1.5 text-xs font-medium text-muted"
+                          >
+                            <Check className={cn("size-3.5 shrink-0", accent.icon)} />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <a
+                        href="#contact"
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-[#60A5FA]"
                       >
-                        <Check className={cn("size-3 shrink-0", accent.icon)} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href="#contact"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition-colors hover:text-primary"
-                  >
-                    Discuss a project
-                    <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </a>
+                        Discuss a project
+                        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </a>
+                    </div>
+                  </div>
                 </article>
-              </RevealItem>
+              </Reveal>
             );
           })}
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   );
