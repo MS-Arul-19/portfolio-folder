@@ -55,8 +55,12 @@ export function Hero() {
         await video.play();
         setMuted(false); // Unmuted autoplay allowed — playing with sound.
       } catch {
-        // Blocked: DON'T play muted. Hold the first frame and start with
-        // audio the moment the visitor first touches the page.
+        // Unmuted autoplay blocked (all mobile browsers do this): still
+        // guarantee the launch autoplay by starting muted, then flip the
+        // audio on at the visitor's first touch/scroll/click.
+        video.muted = true;
+        setMuted(true);
+        video.play().catch(() => {});
         addUnlockListeners();
       }
     }, 1000);
@@ -79,7 +83,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pb-28 pt-28 lg:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-28 pt-24 sm:px-6 lg:pt-32"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* ─────────────── Left: video ─────────────── */}
@@ -87,7 +91,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.92, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-md lg:max-w-none"
+          className="relative mx-auto w-full sm:max-w-md lg:max-w-none"
         >
           {/* Ambient glow behind the frame */}
           <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-primary/25 via-transparent to-secondary/25 blur-3xl" />
